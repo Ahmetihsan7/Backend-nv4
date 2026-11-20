@@ -5,6 +5,7 @@ use App\Http\Controllers\LeverancierController;
 use App\Http\Controllers\LeveringController;
 use App\Http\Controllers\MagazijnController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\WijzigLeverancierController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -31,6 +32,13 @@ Route::middleware('auth')->group(function () {
     // Overzicht Leveranciers
     Route::get('/leveranciers', [LeverancierController::class, 'index'])->name('leverancier.index');
     Route::get('/leveranciers/{leverancierId}/producten', [LeverancierController::class, 'producten'])->name('leverancier.producten');
+
+    // BE-opdracht 03: leveranciersgegevens beheren
+    Route::get('/leveranciers/wijzigen', [WijzigLeverancierController::class, 'index'])->name('leverancier.wijzigen.index');
+    Route::get('/leveranciers/wijzigen/{leverancierId}', [WijzigLeverancierController::class, 'show'])->name('leverancier.wijzigen.show');
+    Route::get('/leveranciers/wijzigen/{leverancierId}/edit', [WijzigLeverancierController::class, 'edit'])->name('leverancier.wijzigen.edit');
+    Route::put('/leveranciers/wijzigen/{leverancierId}', [WijzigLeverancierController::class, 'update'])->name('leverancier.wijzigen.update');
+    Route::get('/leveranciers/wijzigen/{leverancierId}/melding', [WijzigLeverancierController::class, 'melding'])->name('leverancier.wijzigen.melding');
 
     // User Story 1: Detailscherm Leveringsinformatie (Wireframe 2)
     Route::get('/levering/{productId}', [LeveringController::class, 'show'])->name('levering.show');
