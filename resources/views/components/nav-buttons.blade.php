@@ -8,10 +8,10 @@
 @endphp
 
 <div class="{{ $wrapperClass }}">
-    <a href="{{ $backUrl }}" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded">
+    <a href="{{ $backUrl }}" class="inline-flex items-center justify-center border border-black bg-white px-4 py-2 font-medium text-black no-underline hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black">
         Terug
     </a>
-    <a href="{{ route('dashboard') }}" class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded">
+    <a href="{{ route('dashboard') }}" class="inline-flex items-center justify-center border border-black bg-white px-4 py-2 font-medium text-black no-underline hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black">
         Home
     </a>
 </div>

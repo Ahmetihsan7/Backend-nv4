@@ -1,7 +1,7 @@
 <x-app-layout>
     <div class="py-6">
         <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white p-6">
+            <div class="bg-white p-6 shadow-md">
                 <h1 class="text-2xl font-normal mb-6">
                     <u>Wijzig Leveranciergegevens</u>
                 </h1>
@@ -29,7 +29,7 @@
                                     type="text"
                                     value="{{ old($field, $leverancier->{$field} ?? '') }}"
                                     @class([
-                                        'w-full border-gray-400 rounded',
+                                        'w-full rounded-none border-black focus:border-black focus:ring-black',
                                         'border-red-600' => $errors->has($field),
                                     ])
                                     @if (! in_array($field, ['Straatnaam', 'Huisnummer', 'Postcode', 'Stad'], true)) required @endif
@@ -43,7 +43,7 @@
                     @endforeach
 
                     <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
-                        <button type="submit" class="inline-block bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded">
+                        <button type="submit" class="inline-flex items-center justify-center border border-black bg-white px-4 py-2 font-medium text-black hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black">
                             Sla op
                         </button>
                         <x-nav-buttons :back="route('leverancier.wijzigen.show', $leverancier->Id)" wrapper-class="flex gap-4" />

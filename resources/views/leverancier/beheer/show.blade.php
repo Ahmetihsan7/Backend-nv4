@@ -1,7 +1,7 @@
 <x-app-layout>
     <div class="py-6">
         <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white p-6">
+            <div class="bg-white p-6 shadow-md">
                 <h1 class="text-2xl font-normal mb-6">
                     <u>Leverancier Details</u>
                 </h1>
@@ -41,8 +41,8 @@
                     </div>
                 </dl>
 
-                <div class="flex flex-wrap items-center justify-between gap-4 mt-6">
-                    <a href="{{ route('leverancier.wijzigen.edit', $leverancier->Id) }}" class="inline-block bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded">
+                <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+                    <a href="{{ route('leverancier.wijzigen.edit', $leverancier->Id) }}" class="inline-flex items-center justify-center border border-black bg-white px-4 py-2 font-medium text-black no-underline hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black">
                         Wijzig
                     </a>
                     <x-nav-buttons :back="route('leverancier.wijzigen.index')" wrapper-class="flex gap-4" />
