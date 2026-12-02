@@ -13,16 +13,18 @@ use PDOException;
 
 class WijzigLeverancierController extends Controller
 {
-    public function index(LeverancierBeheerService $service): View
+    public function __construct(private LeverancierBeheerService $service) {}
+
+    public function index(): View
     {
         return view('leverancier.beheer.index', [
-            'leveranciers' => $service->paginate(),
+            'leveranciers' => $this->service->paginate(),
         ]);
     }
 
-    public function show(int $leverancierId, LeverancierBeheerService $service): View
+    public function show(int $leverancierId): View
     {
-        $leverancier = $service->find($leverancierId);
+        $leverancier = $this->service->find($leverancierId);
 
         abort_if($leverancier === null, 404, 'Leverancier niet gevonden.');
 
@@ -31,9 +33,9 @@ class WijzigLeverancierController extends Controller
         ]);
     }
 
-    public function edit(int $leverancierId, LeverancierBeheerService $service): View
+    public function edit(int $leverancierId): View
     {
-        $leverancier = $service->find($leverancierId);
+        $leverancier = $this->service->find($leverancierId);
 
         abort_if($leverancier === null, 404, 'Leverancier niet gevonden.');
 
@@ -45,10 +47,9 @@ class WijzigLeverancierController extends Controller
     public function update(
         UpdateLeverancierRequest $request,
         int $leverancierId,
-        LeverancierBeheerService $service,
     ): RedirectResponse {
         try {
-            $service->update($leverancierId, $request->validated());
+            $this->service->update($leverancierId, $request->validated());
             $melding = 'De wijzigingen zijn doorgevoerd';
         } catch (LeverancierUpdateFailed|ConnectionException|PDOException $exception) {
             Log::error('Leverancierswijziging mislukt.', [
