@@ -19,11 +19,11 @@ class MagazijnController extends Controller
                 'Magazijn.AantalAanwezig'
             )
             ->where('Product.IsActief', 1)
-            ->orderBy('Product.Barcode', 'asc')
+            ->orderBy('Product.Id', 'asc')
             ->get();
 
         return view('magazijn.index', [
-            'producten' => $producten
+            'producten' => $producten,
         ]);
     }
 }

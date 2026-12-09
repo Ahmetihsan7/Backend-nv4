@@ -38,7 +38,11 @@ class AllergenenMysqlTest extends TestCase
         $this->actingAs(User::factory()->make());
 
         $this->get(route('dashboard'))->assertOk()->assertSee('Overzicht Allergenen');
-        $this->get(route('magazijn.index'))->assertOk()->assertSee('Drop ninja’s');
+        $this->get(route('magazijn.index'))->assertOk()->assertSeeInOrder([
+            'Mintnopjes', 'Schoolkrijt', 'Honingdrop', 'Zure Beren', 'Cola Flesjes',
+            'Turtles', 'Witte Muizen', 'Reuzen Slangen', 'Zoute Rijen', 'Drop Munten',
+            'Kruis Drop', 'Zoute Ruitjes', 'Drop ninja’s',
+        ])->assertDontSee('Winegums');
         $this->get(route('allergeen.show', 14))->assertOk()->assertSee('Soja');
         $this->get(route('levering.show', 14))->assertOk()->assertSee('geen voorraad aanwezig');
         $this->get(route('leverancier.index'))->assertOk()->assertSee('Hom Ken Food');
