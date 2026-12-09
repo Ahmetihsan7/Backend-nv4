@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AllergeenController;
+use App\Http\Controllers\AllergenenOverzichtController;
 use App\Http\Controllers\LeverancierController;
 use App\Http\Controllers\LeveringController;
 use App\Http\Controllers\MagazijnController;
@@ -45,6 +46,8 @@ Route::middleware('auth')->group(function () {
 
     // User Story 2: Detailscherm Allergeneninformatie (Wireframe 3)
     Route::get('/allergeen/{productId}', [AllergeenController::class, 'show'])->name('allergeen.show');
+    Route::get('/allergenen', [AllergenenOverzichtController::class, 'index'])->name('allergenen.index');
+    Route::get('/allergenen/producten/{productId}/leveranciers', [AllergenenOverzichtController::class, 'leveranciers'])->name('allergenen.leveranciers');
 
     Route::get('/leveranciers/{leverancier}/producten/{product}/levering', [LeveringController::class, 'create'])->name('levering.create');
     Route::post('/leveranciers/{leverancier}/producten/{product}/levering', [LeveringController::class, 'store'])->name('levering.store');
