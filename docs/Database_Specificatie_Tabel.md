@@ -1,6 +1,6 @@
 # Database Specificatie Tabel - Magazijn Jamin
 
-**Opdracht:** BE-opdracht 01, 02 en 03
+**Opdracht:** BE-opdracht 01, 02, 03 en 04
 **Auteur:** KadhimH  
 **Klas:** IO-SD-2509*  
 **Actieve database gecontroleerd:** `laravel`
@@ -172,3 +172,23 @@ De bestaande zes BE01/02-tabellen gebruiken `TINYINT(1)` voor `IsActief`; dit be
 De nieuwe volledige-installatiescripts voor een **aparte lege database** zijn `docs/Create_Database_BE03.sql` en `docs/Create_Stored_Procedures_BE03.sql`. Ze gebruiken `Jamin_BE03`; voer ze niet uit op `laravel` of een database met bestaande tabellen. De bestaande `db/createscript.sql` en BE02-routes blijven onaangepast.
 
 **Beschikbare opdrachtbronnen:** in de repository zijn geen originele BE03-database- of adresspecificatie en geen schoolformats voor Class Diagram, Testplan of Testrapport gevonden. De adresvelden blijven daarom leeg totdat de originele testdata wordt aangeleverd. De overige BE03-documenten zijn concepten op basis van de aangeleverde opdracht en bestaande BE02-data.
+
+## BE-opdracht 04: allergenenoverzicht
+
+De BE04-feature gebruikt de volgende zeven tabellen: `Product`, `Magazijn`, `Allergeen`, `ProductPerAllergeen`, `Leverancier`, `ProductPerLeverancier` en `Contact`. De kolommen, datatypes, nullability en standaardwaarden staan per tabel in de voorgaande specificaties. Het volledige create-script met structuur, voorbeelddata en foreign keys is [Create_Database_BE04.sql](Create_Database_BE04.sql).
+
+Alle zeven tabellen in het BE04 create-script hebben de systeemvelden `IsActief` (`BIT(1)`, niet nullable, standaard `1`), `Opmerking` (`VARCHAR(250)`, nullable), `DatumAangemaakt` (`DATETIME(6)`, niet nullable, standaard `CURRENT_TIMESTAMP(6)`) en `DatumGewijzigd` (`DATETIME(6)`, niet nullable, automatisch bijgewerkt).
+
+| Tabel | Primary key | Foreign keys |
+|---|---|---|
+| `Product` | `Id` | - |
+| `Magazijn` | `Id` | `ProductId` → `Product.Id` |
+| `Allergeen` | `Id` | - |
+| `ProductPerAllergeen` | `Id` | `ProductId` → `Product.Id`; `AllergeenId` → `Allergeen.Id` |
+| `Leverancier` | `Id` | `ContactId` → `Contact.Id` (nullable) |
+| `ProductPerLeverancier` | `Id` | `LeverancierId` → `Leverancier.Id`; `ProductId` → `Product.Id` |
+| `Contact` | `Id` | - |
+
+De bestaande applicatiedatabase behoudt voor de oorspronkelijke tabellen de bestaande `TINYINT(1)`-kolommen en bestaande data. De create-script gebruikt `BIT(1)` voor een nieuwe, lege database. De additieve BE04-migratie voegt Drop ninja’s, Hom Ken Food en hun allergenen-/leveranciersrelaties toe zonder bestaande records te vervangen. Voor scenario 03 heeft Hom Ken Food bewust geen gekoppeld contactadres.
+
+De MySQL stored procedures voor het gefilterde allergenenoverzicht, voorraad, productleveranciers en aantallen staan in [Create_Stored_Procedures_BE04.sql](Create_Stored_Procedures_BE04.sql). De applicatie roept deze op MySQL aan via voorbereide PDO-statements; de SQLite-fallback is bedoeld voor lokale featuretests.
