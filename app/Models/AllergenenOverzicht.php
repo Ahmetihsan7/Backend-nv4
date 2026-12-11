@@ -35,7 +35,7 @@ class AllergenenOverzicht extends Model
             return (int) $this->procedure('sp_Be04_AllergenenAantal', [$allergeenId])[0]->Aantal;
         }
 
-        return $this->productenQuery($allergeenId)->count();
+        return $this->productenQuery($allergeenId)->distinct()->count('p.Id');
     }
 
     /** @return array<int, stdClass> */
@@ -50,8 +50,9 @@ class AllergenenOverzicht extends Model
 
         return $this->productenQuery($allergeenId)
             ->leftJoinSub($voorraad, 'm', 'm.ProductId', '=', 'p.Id')
-            ->select('p.Id as ProductId', 'p.Naam as ProductNaam', 'a.Naam as AllergeenNaam', 'a.Omschrijving', 'm.AantalAanwezig')
-            ->orderBy('p.Naam')->orderBy('p.Id')->orderBy('a.Naam')->orderBy('pa.Id')
+            ->selectRaw('p.Id as ProductId, p.Naam as ProductNaam, GROUP_CONCAT(DISTINCT a.Naam) as AllergeenNaam, GROUP_CONCAT(DISTINCT a.Omschrijving) as Omschrijving, m.AantalAanwezig')
+            ->groupBy('p.Id', 'p.Naam', 'm.AantalAanwezig')
+            ->orderBy('p.Naam')->orderBy('p.Id')
             ->limit($limiet)->offset($offset)->get()->all();
     }
 

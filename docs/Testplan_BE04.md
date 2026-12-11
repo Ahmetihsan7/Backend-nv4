@@ -11,7 +11,7 @@ Gebruik voor tests een PHP-versie die voldoet aan de Composer-platformeis (PHP 8
 | ID | Scenario en handelingen | Verwacht resultaat |
 |---|---|---|
 | BE04-01 | Als gast `/allergenen` of een leveranciersdetail openen | Redirect naar de loginpagina |
-| BE04-02 | Als ingelogde manager het allergenenoverzicht openen zonder filter | Alleen producten met actieve allergenen worden alfabetisch getoond; maximaal vier records per pagina |
+| BE04-02 | Als ingelogde manager het allergenenoverzicht openen zonder filter | Alleen producten met actieve allergenen worden alfabetisch getoond, ieder product eenmaal; bij meerdere allergenen worden de namen en omschrijvingen samengevoegd; maximaal vier producten per pagina |
 | BE04-03 | `Lactose` kiezen en **Maak selectie** uitvoeren | Alleen Honingdrop, Kruis Drop en Zoute Ruitjes worden getoond |
 | BE04-04 | `Soja` kiezen en **Maak selectie** uitvoeren | Alleen Drop ninja’s, Turtles, Zoute Rijen en Zoute Ruitjes worden getoond; onbekende voorraad wordt als **Onbekend** weergegeven |
 | BE04-05 | Bij Kruis Drop op `?` klikken | Leverancierspagina toont De Bron met contactpersoon, mobiel en adres; teruglink behoudt filter en overzichtspagina |

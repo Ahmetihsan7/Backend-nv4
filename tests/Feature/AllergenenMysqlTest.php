@@ -16,6 +16,17 @@ class AllergenenMysqlTest extends TestCase
 
         $this->actingAs(User::factory()->make());
 
+        $eerstePagina = $this->get(route('allergenen.index'));
+        $eerstePagina->assertOk()->assertSeeInOrder(['Drop ninja’s', 'Honingdrop', 'Kruis Drop', 'Mintnopjes'])
+            ->assertSee('AZO-Kleurstof')->assertSee('Gelatine')->assertSee('Gluten')
+            ->assertDontSee('page=3');
+        $this->assertSame(1, substr_count($eerstePagina->getContent(), '>Mintnopjes<'));
+
+        $tweedePagina = $this->get(route('allergenen.index', ['page' => 2]));
+        $tweedePagina->assertOk()->assertSeeInOrder(['Turtles', 'Zoute Rijen', 'Zoute Ruitjes']);
+        $this->assertSame(1, substr_count($tweedePagina->getContent(), '>Zoute Rijen<'));
+        $this->assertSame(1, substr_count($tweedePagina->getContent(), '>Zoute Ruitjes<'));
+
         $this->get(route('allergenen.index', ['allergeen' => 4]))
             ->assertOk()->assertSeeInOrder(['Honingdrop', 'Kruis Drop', 'Zoute Ruitjes'])
             ->assertDontSee('Turtles');

@@ -13,13 +13,13 @@ The existing project database is expected to be provisioned already. The legacy 
 
 ## BE-opdracht 04
 
-The authenticated dashboard links to **Overzicht Allergenen**. Select an allergen and use `?` to see the product's suppliers. The return link retains the selection and page. Both tables show at most four records per page. Only active products and relationships are included; Winegums is inactive in the existing data, so its allergen is not counted.
+The authenticated dashboard links to **Overzicht Allergenen**. Each active product with an allergen appears once; its allergen names and descriptions are combined in that row. Select an allergen and use `?` to see the product's suppliers. The return link retains the selection and page. Both tables show at most four records per page. Only active products and relationships are included; Winegums is inactive in the existing data, so its allergen is not counted.
 
 The BE04 migrations add the four specified records and fill only empty address fields for matching existing contacts. Conflicting IDs or existing procedure names stop the migration without replacing them. Existing supplier names, stock levels and delivery dates are not reset to the example data. The six existing `TINYINT(1)` active columns are retained for compatibility; the new-install script uses `BIT(1)`.
 
 For a separate **empty** MySQL database, select it first and run `docs/Create_Database_BE04.sql`, followed by `docs/Create_Stored_Procedures_BE04.sql`. Do not run the database create script against an existing application database. On the existing application database, use the normal Laravel migrations instead.
 
-Run the isolated tests with `php artisan test --compact tests/Feature/AllergenenOverzichtTest.php tests/Feature/Be04DataMigratieTest.php tests/Unit/PagineringTest.php`. `tests/Feature/AllergenenMysqlTest.php` is a read-only integration test for a MySQL database with the BE04 sample data; it is skipped with the default SQLite configuration.
+Run the isolated tests with `php artisan test --compact tests/Feature/AllergenenOverzichtTest.php tests/Feature/Be04DataMigratieTest.php tests/Unit/PagineringTest.php`. `tests/Feature/AllergenenMysqlTest.php` is a read-only integration test for a MySQL database with the BE04 sample data; it is skipped with the default SQLite configuration. The migration `2026_12_11_211600_update_be04_allergen_product_procedures` refreshes the MySQL procedures for distinct product rows.
 
 ## BE-opdracht 02 scenarios
 

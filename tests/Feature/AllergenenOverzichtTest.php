@@ -36,10 +36,27 @@ class AllergenenOverzichtTest extends TestCase
             ->assertSee('Onbekend')->assertDontSee('Honingdrop');
 
         $this->get(route('allergenen.index'))
-            ->assertOk()->assertSee('page=2')->assertSee('page=3')->assertDontSee('page=4');
+            ->assertOk()->assertSee('page=2')->assertDontSee('page=3');
 
         $this->get(route('allergenen.index', ['page' => 2]))
-            ->assertOk()->assertSee('Vorige')->assertSee('Volgende');
+            ->assertOk()->assertSee('Vorige')->assertDontSee('page=3');
+    }
+
+    public function test_unfiltered_overview_lists_each_product_once_and_combines_allergens(): void
+    {
+        $this->maakTestgegevens();
+
+        $eerstePagina = $this->actingAs(User::factory()->make())
+            ->get(route('allergenen.index'));
+
+        $eerstePagina->assertOk()->assertSeeInOrder(['Drop ninja’s', 'Honingdrop', 'Kruis Drop', 'Mintnopjes'])
+            ->assertSee('AZO-Kleurstof')->assertSee('Gelatine')->assertSee('Gluten');
+        $this->assertSame(1, substr_count($eerstePagina->getContent(), '>Mintnopjes<'));
+
+        $tweedePagina = $this->get(route('allergenen.index', ['page' => 2]));
+        $tweedePagina->assertOk()->assertSeeInOrder(['Turtles', 'Zoute Rijen', 'Zoute Ruitjes']);
+        $this->assertSame(1, substr_count($tweedePagina->getContent(), '>Zoute Rijen<'));
+        $this->assertSame(1, substr_count($tweedePagina->getContent(), '>Zoute Ruitjes<'));
     }
 
     public function test_supplier_details_are_distinct_and_back_link_preserves_filter_and_page(): void
