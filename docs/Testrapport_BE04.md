@@ -21,7 +21,8 @@ De gerichte tests controleren authenticatie, databasefoutafhandeling, allergenen
 
 - `tests/Feature/AllergenenMysqlTest.php` is niet uitgevoerd; deze read-only integratietest vereist een aparte MySQL-database met de BE04-testgegevens en stored procedures.
 - Het create-script is niet op de bestaande applicatiedatabase uitgevoerd, om bestaande gegevens te beschermen.
-- Een browserdemo en screenshot van de testuitvoer zijn nog niet opgenomen in dit rapport.
+- De browserdemo en screenshot van de testuitvoer zijn niet opgenomen; deze worden apart gemaakt.
+- De lokale featurebranch is fast-forward gemerged naar `dev` en daarna naar `main`. Pushen van `main` naar de geconfigureerde GitHub-remote is door GitHub geweigerd met HTTP 403 (geen schrijfrechten); er zijn geen remote wijzigingen aangebracht.
 
 ## Volledige testsuite
 
